@@ -4,6 +4,8 @@ import './styles/luxe.css';
 import './styles/bottles.css';
 import './styles/compact.css';
 import './styles/categories.css';
+import './styles/product.css';
+import './styles/home.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StoreProvider from '@/components/StoreProvider';

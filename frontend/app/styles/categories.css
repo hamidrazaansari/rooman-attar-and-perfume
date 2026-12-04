@@ -72,34 +72,6 @@
   .classic-cat:hover,.classic-cat:hover .classic-cat-media img{transform:none}
 }
 
-/* Light theme for the "Find Your Fragrance" section (ivory & champagne gold, matches the header and page) */
-.luxe-categories{background:linear-gradient(180deg,var(--ivory) 0%,var(--paper) 100%);color:var(--ink);border-bottom:1px solid var(--line)}
-.luxe-categories:before{background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(198,161,91,.14),transparent 70%)}
-.luxe-categories .section-heading h2{color:var(--ink)}
-.luxe-categories .eyebrow{color:var(--gold-deep)}
-.luxe-categories .section-heading p{color:var(--muted)}
-.luxe-categories .empty-state{border-color:var(--line);color:var(--ink)}
-.luxe-categories .empty-state h3{color:var(--ink)}
-
-.luxe-categories .classic-cat{
-  border-color:rgba(143,112,54,.32);color:var(--ink);
-  background:
-    radial-gradient(ellipse 70% 40% at 50% 34%,rgba(214,180,112,.18),transparent 72%),
-    linear-gradient(180deg,#fffdf8 0%,#f6efe2 100%);
-  box-shadow:0 10px 30px rgba(60,44,16,.06)}
-.luxe-categories .classic-cat-frame{border-color:rgba(143,112,54,.18)}
-.luxe-categories .classic-cat-numeral{color:var(--gold-deep)}
-.luxe-categories .classic-cat-ornament{color:var(--gold)}
-.luxe-categories .classic-cat-ornament:before,.luxe-categories .classic-cat-ornament:after{background:linear-gradient(90deg,transparent,rgba(143,112,54,.6))}
-.luxe-categories .classic-cat h3{color:var(--ink)}
-.luxe-categories .classic-cat-count{color:var(--muted)}
-.luxe-categories .classic-cat-cta{color:var(--gold-deep);border-color:rgba(143,112,54,.45)}
-.luxe-categories .classic-cat-media.is-photo img{border-color:rgba(143,112,54,.4);box-shadow:0 16px 30px rgba(60,44,16,.14),0 0 0 5px rgba(198,161,91,.1)}
-.luxe-categories .classic-cat-media:not(.is-photo) img{filter:drop-shadow(0 14px 16px rgba(60,44,16,.25))}
-.luxe-categories .classic-cat:hover,.luxe-categories .classic-cat:focus-visible{border-color:rgba(143,112,54,.6);box-shadow:0 24px 46px rgba(60,44,16,.14)}
-.luxe-categories .classic-cat:hover .classic-cat-frame{border-color:rgba(143,112,54,.32)}
-.luxe-categories .classic-cat:hover .classic-cat-cta{color:var(--ink);border-color:var(--gold-deep)}
-
 /* Home "Explore the Collections": compact two-column editorial tiles with a real bottle photo */
 .luxe-collections .section-heading{margin-bottom:24px}
 .collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -135,3 +107,32 @@
   .collection-tile-cta{margin-top:7px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.collection-tile,.collection-tile-media img{transition:none}.collection-tile:hover{transform:none}}
+
+/* Home "Find Your Fragrance": stepped Moroccan-arch frames (gold outline, light geometric pattern, bottle inside, name below) */
+.arch-cat-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.arch-cat-defs{position:absolute;width:0;height:0;overflow:hidden}
+.arch-cat{display:flex;flex-direction:column;align-items:center;text-align:center;color:#f3e8d1}
+.arch-cat-card{position:relative;display:block;width:100%;aspect-ratio:280/400;transition:transform .55s var(--ease),filter .55s}
+.arch-cat-shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arch-cat-fill{fill:#fbf7ef}
+.arch-cat-pattern{fill:url(#archPattern)}
+.arch-cat-outline{fill:none;stroke:url(#archGold);stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-linejoin:miter}
+.arch-cat-inline{fill:none;stroke:rgba(198,161,91,.35);stroke-width:1;vector-effect:non-scaling-stroke}
+.arch-cat-media{position:absolute;left:12%;right:12%;top:24%;bottom:6%;display:grid;place-items:center}
+.arch-cat-media img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(60,44,16,.25));transition:transform .7s var(--ease)}
+/* Real photos: blend their cream backdrop into the card and fade the edges */
+.arch-cat-media img.is-photo{width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:none;mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse 58% 60% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 58% 60% at 50% 50%,#000 62%,transparent 100%)}
+.arch-cat h3{margin:20px 0 0;font:400 clamp(22px,2vw,28px)/1.15 var(--serif);color:#f6ecd6;transition:color .3s}
+.arch-cat-count{margin-top:6px;font:400 9px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(234,214,170,.6)}
+.arch-cat:hover .arch-cat-card,.arch-cat:focus-visible .arch-cat-card{transform:translateY(-6px);filter:drop-shadow(0 22px 30px rgba(0,0,0,.4))}
+.arch-cat:hover .arch-cat-media img{transform:scale(1.05)}
+.arch-cat:hover h3{color:var(--gold-light)}
+@media(max-width:900px){.arch-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}}
+@media(max-width:680px){
+  .arch-cat-grid{gap:20px 12px}
+  .arch-cat h3{margin-top:12px;font-size:18px}
+  .arch-cat-count{font-size:7.5px;letter-spacing:.18em}
+  .arch-cat-outline{stroke-width:2.5}
+}
+@media(prefers-reduced-motion:reduce){.arch-cat-card,.arch-cat-media img{transition:none}.arch-cat:hover .arch-cat-card,.arch-cat:hover .arch-cat-media img{transform:none}}

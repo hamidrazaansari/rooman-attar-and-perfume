@@ -4,10 +4,10 @@ import Link from 'next/link';
 const BANNER = {
   href: '/shop',
   alt: 'Get 3 Rooman Extraits at ₹1899. No code needed. Limited time only.',
-  large: '/banners/offer-3-extraits.webp',
-  small: '/banners/offer-3-extraits-800.webp',
-  width: 1376,
-  height: 768,
+  large: '/banners/offer-3-extraits-wide.webp',
+  small: '/banners/offer-3-extraits-wide-800.webp',
+  width: 1600,
+  height: 731,
 };
 
 export default function Hero() {
@@ -16,7 +16,7 @@ export default function Hero() {
       <Link href={BANNER.href} className="hero-banner-link">
         <img
           src={BANNER.large}
-          srcSet={`${BANNER.small} 800w, ${BANNER.large} 1376w`}
+          srcSet={`${BANNER.small} 800w, ${BANNER.large} 1600w`}
           sizes="100vw"
           width={BANNER.width}
           height={BANNER.height}

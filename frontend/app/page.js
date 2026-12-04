@@ -1,91 +1,154 @@
 import Link from 'next/link';
 import Hero from '@/components/Hero';
-import NewsletterForm from '@/components/NewsletterForm';
-import ProductSection from '@/components/ProductSection';
+import HomeCollection from '@/components/HomeCollection';
+import HomeIcon from '@/components/HomeIcons';
+import ProductCarousel from '@/components/ProductCarousel';
 import { EmptyState } from '@/components/ui';
-import { categoryPath, withSearch } from '@/lib/format';
+import { categoryPath, currency, productPath, withSearch } from '@/lib/format';
 import { bottleForCategory } from '@/lib/bottles';
 import { getSite, serverApi } from '@/lib/server-api';
 
 export const metadata = { title: { absolute: 'ROOMAN PERFUMES — A Fragrance of Your Own' } };
 
 const fetchProducts = filters => serverApi(`/api/products${withSearch({ limit: 12, ...filters })}`);
-const NUMERALS = ['I', 'II', 'III', 'IV'];
 // Photo for a home category card when that category has no product photo yet.
 const CATEGORY_PHOTO_FALLBACK = [[/attar/i, '/media/products/kalimaa.webp']];
 
+const FEATURES = [
+  ['drop', 'Extrait de Parfum', 'Concentrated perfumes'],
+  ['attar', 'Perfumes & Attars', 'Under one roof'],
+  ['tag', '3 Extraits at ₹1899', 'No code needed'],
+  ['store', 'Visit Our Store', 'Gorakhpur, U.P.'],
+];
+
+const WHY = [
+  ['drop', 'Extrait', 'Strength'],
+  ['layers', 'Variety of', 'Fragrances'],
+  ['attar', 'Perfumes', '& Attars'],
+  ['gift', 'Gift-worthy', 'Bottles'],
+  ['store', 'Try Before', 'You Buy'],
+  ['sparkle', 'Rooted in', 'Gorakhpur'],
+];
+
+// Promo cards: [product slug, kicker, line]
+const SPOTLIGHT = [
+  ['oud-roses', 'Signature Pick', 'Deep oud, softened with rose.'],
+  ['bin-sheikh', 'Arabic Collection', 'A bold and royal Arabic signature.'],
+];
+
+// Scalloped badge outline (like a stamped seal) for the "Why Rooman" row.
+function scallop(lobes = 14, r = 46, depth = 5) {
+  const pts = [];
+  for (let i = 0; i < lobes; i++) {
+    const a0 = (i / lobes) * Math.PI * 2, a1 = ((i + 0.5) / lobes) * Math.PI * 2, a2 = ((i + 1) / lobes) * Math.PI * 2;
+    const p = (a, rad) => `${(50 + rad * Math.cos(a)).toFixed(2)} ${(50 + rad * Math.sin(a)).toFixed(2)}`;
+    if (!i) pts.push(`M${p(a0, r - depth)}`);
+    pts.push(`Q${p(a1, r + depth)} ${p(a2, r - depth)}`);
+  }
+  return `${pts.join(' ')}Z`;
+}
+const SEAL = scallop();
+
 export default async function HomePage() {
-  const [site, best, signature, newest, homeReviews] = await Promise.all([
+  const [site, catalog, homeReviews] = await Promise.all([
     getSite(),
-    fetchProducts({ sort: 'popular', bestSellers: 'true', limit: 4 }),
-    fetchProducts({ sort: 'featured', limit: 4 }),
-    fetchProducts({ sort: 'newest', limit: 4 }),
+    fetchProducts({ sort: 'featured', limit: 40 }),
     serverApi('/api/reviews').then(r => r?.reviews || []).catch(() => []),
   ]);
-  const hasBest = best.products.length > 0;
-  const featured = hasBest ? best : signature;
+  const products = catalog.products || [];
+  const bestSellers = [...products].sort((a, b) => (b.sold - a.sold) || (b.rating || 0) - (a.rating || 0) || (b.reviewCount - a.reviewCount));
   const categories = site.categories || [];
-  // The home "Find Your Fragrance" row shows four core collections (sprays and gift sets stay in the menu and shop).
+  // "Shop by Category" shows four core collections (sprays and gift sets stay in the menu and shop).
   const homeCategories = categories.filter(c => !/spray|gift/i.test(`${c.slug} ${c.name}`)).slice(0, 4);
-  // Real bottle photo per category: the first featured product with an image (falls back to the illustrated bottle).
-  const photoRequests = new Map();
-  const photoFor = c => {
-    if (!photoRequests.has(c.slug)) photoRequests.set(c.slug, fetchProducts({ category: c.slug, sort: 'featured', limit: 6 })
-      .then(r => (r?.products || []).find(p => p.images?.length)?.images[0] || CATEGORY_PHOTO_FALLBACK.find(([re]) => re.test(c.slug))?.[1] || null)
-      .catch(() => null));
-    return photoRequests.get(c.slug);
-  };
+  const categoryPhotos = homeCategories.map(c =>
+    products.find(p => p.category?.slug === c.slug && p.images?.length)?.images[0]
+    || CATEGORY_PHOTO_FALLBACK.find(([re]) => re.test(c.slug))?.[1] || null);
+  const spotlight = SPOTLIGHT.map(([slug, kicker, line]) => ({ p: products.find(x => x.slug === slug), kicker, line })).filter(x => x.p);
   const s = site.store || {};
   const giftCategory = categories.find(c => /gift/i.test(`${c.slug} ${c.name}`));
-  const collections = [
-    ['Premium Attars', categories.find(c => /attar/i.test(c.name)), 'A closer look at Rooman’s attar collection.'],
-    ['Arabic Fragrances', categories.find(c => /arabic/i.test(c.name)), 'Explore fragrances from the Arabic tradition.'],
-    ['Luxury Perfume Sprays', categories.find(c => /spray|perfume/i.test(`${c.slug} ${c.name}`)), 'Find your next everyday or occasion fragrance.'],
-    ['Oud Collection', categories.find(c => /oud/i.test(c.name)), 'Explore the depth of oud.'],
-  ].filter(([, c]) => c);
-  const swatches = ['ع', '✧', 'R', 'O'];
-  const [categoryPhotos, collectionPhotos] = await Promise.all([
-    Promise.all(homeCategories.map(photoFor)),
-    Promise.all(collections.map(([, c]) => photoFor(c))),
-  ]);
 
   return (
-    <div className="page-shell">
+    <div className="page-shell home">
       <Hero />
 
-      <section className="section luxe-categories" id="discover">
-        <div className="container">
-          <div className="section-heading section-title-center"><div>
-            <p className="eyebrow">A WORLD OF NOTES</p><h2>Find Your Fragrance</h2>
-            <p>Every collection has its own character. Start with the notes that draw you in.</p>
-          </div></div>
-          {homeCategories.length ? (
-            <div className="classic-cat-grid">
-              {homeCategories.map((c, i) => (
-                <Link key={c.slug} className="classic-cat reveal" href={categoryPath(c.slug)} aria-label={`Explore ${c.name}`}>
-                  <span className="classic-cat-frame" aria-hidden="true" />
-                  <span className="classic-cat-numeral" aria-hidden="true">{NUMERALS[i]}</span>
-                  {categoryPhotos[i]
-                    ? <span className="classic-cat-media is-photo"><img src={categoryPhotos[i]} alt="" loading="lazy" /></span>
-                    : <span className="classic-cat-media"><img src={bottleForCategory(c, i)} alt="" loading="lazy" /></span>}
-                  <span className="classic-cat-ornament" aria-hidden="true">✦</span>
-                  <h3>{c.name}</h3>
-                  <span className="classic-cat-count">{c.productCount ? `${c.productCount} ${c.productCount === 1 ? 'fragrance' : 'fragrances'}` : 'Explore the range'}</span>
-                  <span className="classic-cat-cta">Discover</span>
-                </Link>
-              ))}
-            </div>
-          ) : <EmptyState title="Collections are being prepared." description="Rooman’s categories will appear here once the assortment is ready." link="/shop" label="VIEW SHOP" />}
-        </div>
-      </section>
+      <section className="home-features" aria-label="Why shop Rooman"><div className="container home-features-row">
+        {FEATURES.map(([icon, title, text]) => (
+          <div className="home-feature" key={title}><span className="home-feature-icon"><HomeIcon name={icon} /></span><div><strong>{title}</strong><small>{text}</small></div></div>
+        ))}
+      </div></section>
 
-      <ProductSection id="best-sellers" center
-        title={hasBest ? 'Best Sellers' : 'The Signature Collection'}
-        kicker={hasBest ? 'FAVOURED FRAGRANCES' : 'THE ROOMAN EDIT'}
-        products={featured.products} link={hasBest ? '/shop?sort=popular' : '/shop'}
-        empty="Verified products from Rooman’s catalogue will appear here once the collection is added." emptyLink="SHOP ALL" />
+      <section className="home-section home-collection"><div className="container">
+        <div className="home-heading"><h2>Collection</h2></div>
+        {products.length
+          ? <HomeCollection products={products} categories={categories} />
+          : <EmptyState title="The collection is taking shape." description="Rooman’s fragrances will appear here soon." link="/shop" label="EXPLORE SHOP" />}
+      </div></section>
 
-      <section className="section-tight"><div className="container">
+      <section className="home-section luxe-categories" id="discover"><div className="container">
+        <div className="home-heading"><h2>Shop By Category</h2></div>
+        {homeCategories.length ? (
+          <div className="arch-cat-grid">
+            {/* Shared gold gradient and geometric pattern for the stepped-arch frames */}
+            <svg className="arch-cat-defs" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#8a6a2f" /><stop offset=".3" stopColor="#e2c27f" /><stop offset=".5" stopColor="#f6e3b4" />
+                  <stop offset=".7" stopColor="#c39c55" /><stop offset="1" stopColor="#9b7a3a" />
+                </linearGradient>
+                <pattern id="archPattern" width="28" height="48.5" patternUnits="userSpaceOnUse">
+                  <path d="M14 0 28 8.1v16.2L14 32.4 0 24.3V8.1Z M14 32.4V48.5" fill="none" stroke="#e7dcc6" strokeWidth=".8" />
+                </pattern>
+              </defs>
+            </svg>
+            {homeCategories.map((c, i) => (
+              <Link key={c.slug} className="arch-cat reveal" href={categoryPath(c.slug)} aria-label={`Explore ${c.name}`}>
+                <span className="arch-cat-card">
+                  <svg className="arch-cat-shape" viewBox="0 0 280 400" preserveAspectRatio="none" aria-hidden="true">
+                    <path className="arch-cat-fill" d="M4 396V118l22-22V52h70l44-46 44 46h70v44l22 22v278Z" />
+                    <path className="arch-cat-pattern" d="M4 396V118l22-22V52h70l44-46 44 46h70v44l22 22v278Z" />
+                    <path className="arch-cat-outline" d="M4 396V118l22-22V52h70l44-46 44 46h70v44l22 22v278Z" />
+                    <path className="arch-cat-inline" d="M14 386V122l22-22V62h64l40-41 40 41h64v38l22 22v264Z" />
+                  </svg>
+                  <span className="arch-cat-media">
+                    <img src={categoryPhotos[i] || bottleForCategory(c, i)} alt="" loading="lazy" className={categoryPhotos[i] ? 'is-photo' : ''} />
+                  </span>
+                </span>
+                <h3>{c.name}</h3>
+                <span className="arch-cat-count">{c.productCount ? `${c.productCount} ${c.productCount === 1 ? 'fragrance' : 'fragrances'}` : 'Explore the range'}</span>
+              </Link>
+            ))}
+          </div>
+        ) : <EmptyState title="Collections are being prepared." description="Rooman’s categories will appear here once the assortment is ready." link="/shop" label="VIEW SHOP" />}
+      </div></section>
+
+      {spotlight.length > 0 && (
+        <section className="home-section home-spotlight"><div className="container spotlight-grid">
+          {spotlight.map(({ p, kicker, line }) => (
+            <Link key={p.id} href={productPath(p.slug)} className="spotlight-card">
+              <span className="spotlight-frame" aria-hidden="true" />
+              <span className="spotlight-inner">
+                <span className="spotlight-copy">
+                  <small>{kicker}</small>
+                  <strong>{p.name}</strong>
+                  <span>{line}</span>
+                  <em>Shop now · {currency(p.price)}</em>
+                </span>
+                <span className="spotlight-media"><img src={p.images?.[0]} alt="" loading="lazy" /></span>
+              </span>
+            </Link>
+          ))}
+        </div></section>
+      )}
+
+      {bestSellers.length > 0 && (
+        <section className="home-section home-bestsellers"><div className="container">
+          <div className="home-heading home-heading-left"><h2>Explore Our Best Sellers</h2></div>
+          <ProductCarousel products={bestSellers} arrows="top" label="Best sellers" />
+          <div className="home-viewall-row"><Link href="/shop?sort=popular" className="home-viewall">View all fragrances →</Link></div>
+        </div></section>
+      )}
+
+      <section className="home-section home-gift"><div className="container">
         <Link className="gift-image-banner" href={giftCategory ? categoryPath(giftCategory.slug) : '/shop'}>
           <img
             src="/banners/gift-sets.webp"
@@ -97,88 +160,76 @@ export default async function HomePage() {
         </Link>
       </div></section>
 
-      <section className="section luxe-collections"><div className="container">
-        <div className="section-heading section-title-center"><div><p className="eyebrow">DISCOVER SOMETHING DISTINCTIVE</p><h2>Explore the Collections</h2></div></div>
-        <div className="collection-grid">
-          {collections.map(([name, c, desc], i) => (
-            <Link key={name} className="collection-tile" href={categoryPath(c.slug)}>
-              <span className="collection-tile-media" aria-hidden="true">
-                {collectionPhotos[i] ? <img src={collectionPhotos[i]} alt="" loading="lazy" /> : <span className="collection-tile-mark">{swatches[i]}</span>}
+      <section className="home-section home-story" id="our-story"><div className="container home-story-grid">
+        <div className="home-story-copy">
+          <p className="home-kicker">A note from Gorakhpur</p>
+          <h2>{s.storyHeading || 'More Than a Fragrance. A Legacy.'}</h2>
+          <p>{s.story || 'Rooman Perfumes is a fragrance house in Gorakhpur, Uttar Pradesh.'}</p>
+          <p>From concentrated Extrait de Parfum sprays to traditional attars, every bottle on our shelves is chosen to be worn, remembered and shared.</p>
+          <Link className="home-btn" href="/shop">Discover Rooman</Link>
+        </div>
+        <div className="home-story-art">
+          <svg viewBox="0 0 400 500" aria-hidden="true">
+            <defs>
+              <clipPath id="storyArch"><path d="M20 490V190C20 120 110 96 200 18c90 78 180 102 180 172v300Z" /></clipPath>
+              <linearGradient id="storyGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#8a6a2f" /><stop offset=".35" stopColor="#efd59a" /><stop offset=".6" stopColor="#c39c55" /><stop offset="1" stopColor="#8f7036" />
+              </linearGradient>
+            </defs>
+            <path d="M6 496V186C6 108 104 82 200 2c96 80 194 106 194 184v310Z" fill="none" stroke="url(#storyGold)" strokeWidth="5" />
+            <image href="/story/rooman-store-wall.webp" x="20" y="18" width="360" height="472" preserveAspectRatio="xMidYMid slice" clipPath="url(#storyArch)" />
+            <path d="M20 490V190C20 120 110 96 200 18c90 78 180 102 180 172v300Z" fill="none" stroke="url(#storyGold)" strokeWidth="2" />
+          </svg>
+        </div>
+      </div></section>
+
+      <section className="home-why" aria-label="Why choose Rooman"><div className="container">
+        <div className="home-heading"><h2>Why Choose Rooman?</h2></div>
+        <div className="why-grid">
+          {WHY.map(([icon, a, b]) => (
+            <div className="why-item" key={a + b}>
+              <span className="why-seal">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d={SEAL} /></svg>
+                <HomeIcon name={icon} />
               </span>
-              <span className="collection-tile-copy">
-                <span className="collection-tile-index">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{name}</h3>
-                <p>{desc}</p>
-                <span className="collection-tile-cta">Explore <span aria-hidden="true">→</span></span>
-              </span>
-            </Link>
+              <span className="why-label">{a}<br />{b}</span>
+            </div>
           ))}
         </div>
       </div></section>
 
-      <ProductSection id="new-arrivals" tight title="New Arrivals" kicker="JUST ADDED TO ROOMAN" products={newest.products}
-        link="/shop?sort=newest" empty="Newly added products will appear here as soon as they are part of Rooman’s verified catalogue." emptyLink="EXPLORE SHOP" />
+      {homeReviews.length > 0 && (
+        <section className="home-section home-reviews"><div className="container">
+          <div className="home-heading"><h2>Loved by Our Customers</h2></div>
+          <div className="home-review-grid">
+            {homeReviews.slice(0, 3).map((r, i) => (
+              <article className="home-review" key={i}>
+                <span className="home-review-quote" aria-hidden="true">“</span>
+                <div className="home-review-stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}<span>{'★'.repeat(5 - r.rating)}</span></div>
+                <p>{r.body}</p>
+                <div className="home-review-author">
+                  <span className="home-review-avatar" aria-hidden="true">{r.name?.[0]}</span>
+                  <div><strong>{r.name}</strong><Link href={productPath(r.product.slug)}>{r.product.name}</Link></div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div></section>
+      )}
 
-      <section className="section" id="our-story"><div className="container story-layout">
-        <div className="story-art" aria-hidden="true">
-          <span className="story-photo" style={{ backgroundImage: "url('/story/rooman-store-wall.webp')" }} />
-          <span className="story-arch" /><span className="story-sun" /><span className="story-stem" /><span className="story-monogram">R</span>
+      <section className="home-visit" id="visit"><div className="container home-visit-inner">
+        <div>
+          <p className="home-kicker">Find us in Gorakhpur</p>
+          <h2>Visit Rooman Perfumes</h2>
+          <p>Experience every perfume and attar in person at our store.</p>
         </div>
-        <div className="story-copy">
-          <p className="eyebrow">A NOTE FROM GORAKHPUR</p>
-          <h2>{s.storyHeading || 'More Than a Fragrance. A Legacy.'}</h2>
-          <p>{s.story || 'Rooman Perfumes is a fragrance business in Gorakhpur, Uttar Pradesh. The story belongs to Rooman; verified details about its journey will be added in its own words.'}</p>
-          <Link className="text-link" href="/shop">DISCOVER ROOMAN <span className="arrow">→</span></Link>
+        <div className="home-visit-facts">
+          <div><small>Location</small><strong>{s.location || 'Gorakhpur, Uttar Pradesh, India'}</strong></div>
+          {s.address && <div><small>Address</small><strong>{s.address}</strong></div>}
+          {s.hours && <div><small>Store hours</small><strong>{s.hours}</strong></div>}
+          {s.phone && <a className="home-btn" href={`tel:${s.phone}`}>Call the store</a>}
+          {s.mapsUrl && <a className="home-btn" href={s.mapsUrl} target="_blank" rel="noreferrer">Open maps ↗</a>}
         </div>
-      </div></section>
-
-      <section className="section-tight luxe-values"><div className="container">
-        <div className="section-heading section-title-center"><div>
-          <p className="eyebrow">THE ROOMAN DIFFERENCE</p><h2>A Fragrance House in Gorakhpur</h2>
-          <p>Discover Rooman’s world of perfumes and attars, with a local address in Gorakhpur.</p>
-        </div></div>
-        <div className="values-grid">
-          <article className="value-card"><span className="value-number">01</span><h3>Rooted in Gorakhpur</h3><p>Find Rooman Perfumes in Gorakhpur, Uttar Pradesh.</p></article>
-          <article className="value-card"><span className="value-number">02</span><h3>Perfumes &amp; Attars</h3><p>Explore the fragrance categories Rooman is known for.</p></article>
-          <article className="value-card"><span className="value-number">03</span><h3>A Story in the Making</h3><p>Rooman’s own story belongs here, told with verified details.</p></article>
-        </div>
-      </div></section>
-
-      <section className="section-tight"><div className="container">
-        <div className="section-heading section-title-center"><div><p className="eyebrow">NOTES FROM OUR CUSTOMERS</p><h2>Customer Reviews</h2></div></div>
-        <div id="reviews-home">
-          {homeReviews.length ? (
-            <div className="review-grid">
-              {homeReviews.slice(0, 3).map((r, i) => (
-                <article className="review-card" key={i}>
-                  <div className="review-stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</div>
-                  <blockquote>“{r.body}”</blockquote>
-                  <div className="review-author">{r.name} · <Link href={`/products/${r.product.slug}`}>{r.product.name}</Link></div>
-                </article>
-              ))}
-            </div>
-          ) : <EmptyState title="Every review should be real." description="Customer reviews will appear here after they have been submitted and approved." link="" />}
-        </div>
-      </div></section>
-
-      <section className="section visit-section" id="visit"><div className="container visit-grid">
-        <div className="visit-heading">
-          <p className="eyebrow">FIND US IN GORAKHPUR</p><h2>Visit Rooman Perfumes</h2>
-          <p>Come say hello in person. Confirmed store details are shown below.</p>
-        </div>
-        <div className="visit-card">
-          <div className="visit-fact"><span className="visit-label">LOCATION</span><span className="visit-value">{s.location || 'Gorakhpur, Uttar Pradesh, India'}</span></div>
-          {s.address && <div className="visit-fact"><span className="visit-label">ADDRESS</span><span className="visit-value">{s.address}</span></div>}
-          {s.hours && <div className="visit-fact"><span className="visit-label">STORE HOURS</span><span className="visit-value">{s.hours}</span></div>}
-          {s.phone && <div className="visit-actions"><a className="button button-outline button-small" href={`tel:${s.phone}`}>CALL THE STORE</a></div>}
-          {s.mapsUrl && <div className="visit-actions"><a className="button button-outline button-small" href={s.mapsUrl} target="_blank" rel="noreferrer">OPEN MAPS ↗</a></div>}
-          {!s.address && !s.hours && !s.phone && !s.mapsUrl && <p className="form-hint">A street address, contact number and store hours will be added when confirmed by Rooman.</p>}
-        </div>
-      </div></section>
-
-      <section className="section newsletter"><div className="container newsletter-inner">
-        <div><p className="eyebrow">A LETTER FROM ROOMAN</p><h2>Notes Worth Sharing.</h2><p>Subscribe for updates from Rooman Perfumes.</p></div>
-        <NewsletterForm />
       </div></section>
     </div>
   );
