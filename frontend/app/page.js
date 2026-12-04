@@ -4,7 +4,7 @@ import HomeCollection from '@/components/HomeCollection';
 import HomeIcon from '@/components/HomeIcons';
 import ProductCarousel from '@/components/ProductCarousel';
 import { EmptyState } from '@/components/ui';
-import { categoryPath, currency, productPath, withSearch } from '@/lib/format';
+import { categoryPath, productPath, withSearch } from '@/lib/format';
 import { bottleForCategory } from '@/lib/bottles';
 import { getSite, serverApi } from '@/lib/server-api';
 
@@ -28,12 +28,6 @@ const WHY = [
   ['gift', 'Gift-worthy', 'Bottles'],
   ['store', 'Try Before', 'You Buy'],
   ['sparkle', 'Rooted in', 'Gorakhpur'],
-];
-
-// Promo cards: [product slug, kicker, line]
-const SPOTLIGHT = [
-  ['oud-roses', 'Signature Pick', 'Deep oud, softened with rose.'],
-  ['bin-sheikh', 'Arabic Collection', 'A bold and royal Arabic signature.'],
 ];
 
 // Scalloped badge outline (like a stamped seal) for the "Why Rooman" row.
@@ -63,7 +57,6 @@ export default async function HomePage() {
   const categoryPhotos = homeCategories.map(c =>
     products.find(p => p.category?.slug === c.slug && p.images?.length)?.images[0]
     || CATEGORY_PHOTO_FALLBACK.find(([re]) => re.test(c.slug))?.[1] || null);
-  const spotlight = SPOTLIGHT.map(([slug, kicker, line]) => ({ p: products.find(x => x.slug === slug), kicker, line })).filter(x => x.p);
   const s = site.store || {};
   const giftCategory = categories.find(c => /gift/i.test(`${c.slug} ${c.name}`));
 
@@ -78,77 +71,66 @@ export default async function HomePage() {
       </div></section>
 
       <section className="home-section home-collection"><div className="container">
-        <div className="home-heading"><h2>Collection</h2></div>
+        <div className="home-heading"><p className="home-kicker">The Rooman Edit</p><h2>Our Collection</h2></div>
         {products.length
           ? <HomeCollection products={products} categories={categories} />
           : <EmptyState title="The collection is taking shape." description="Rooman’s fragrances will appear here soon." link="/shop" label="EXPLORE SHOP" />}
       </div></section>
 
       <section className="home-section luxe-categories" id="discover"><div className="container">
-        <div className="home-heading"><h2>Shop By Category</h2></div>
+        <div className="home-heading"><p className="home-kicker">A World of Notes</p><h2>Shop By Category</h2></div>
         {homeCategories.length ? (
-          <div className="arch-cat-grid">
-            {/* Shared gold gradient and geometric pattern for the stepped-arch frames */}
-            <svg className="arch-cat-defs" aria-hidden="true" focusable="false">
+          <div className="lux-cat-grid">
+            {/* Shared gold gradient (also used by the "Why Choose Rooman" seals) */}
+            <svg className="lux-cat-defs" aria-hidden="true" focusable="false">
               <defs>
                 <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stopColor="#8a6a2f" /><stop offset=".3" stopColor="#e2c27f" /><stop offset=".5" stopColor="#f6e3b4" />
                   <stop offset=".7" stopColor="#c39c55" /><stop offset="1" stopColor="#9b7a3a" />
                 </linearGradient>
-                <pattern id="archPattern" width="28" height="48.5" patternUnits="userSpaceOnUse">
-                  <path d="M14 0 28 8.1v16.2L14 32.4 0 24.3V8.1Z M14 32.4V48.5" fill="none" stroke="#e7dcc6" strokeWidth=".8" />
-                </pattern>
               </defs>
             </svg>
             {homeCategories.map((c, i) => (
-              <Link key={c.slug} className="arch-cat reveal" href={categoryPath(c.slug)} aria-label={`Explore ${c.name}`}>
-                <span className="arch-cat-card">
-                  <svg className="arch-cat-shape" viewBox="0 0 280 400" preserveAspectRatio="none" aria-hidden="true">
-                    <path className="arch-cat-fill" d="M4 396V118l22-22V52h70l44-46 44 46h70v44l22 22v278Z" />
-                    <path className="arch-cat-pattern" d="M4 396V118l22-22V52h70l44-46 44 46h70v44l22 22v278Z" />
-                    <path className="arch-cat-outline" d="M4 396V118l22-22V52h70l44-46 44 46h70v44l22 22v278Z" />
-                    <path className="arch-cat-inline" d="M14 386V122l22-22V62h64l40-41 40 41h64v38l22 22v264Z" />
+              <Link key={c.slug} className="lux-cat reveal" href={categoryPath(c.slug)} aria-label={`Explore ${c.name}`}>
+                <span className="lux-cat-corner lux-cat-corner-tl" aria-hidden="true" />
+                <span className="lux-cat-corner lux-cat-corner-br" aria-hidden="true" />
+                <span className="lux-cat-window">
+                  <svg viewBox="0 0 240 300" aria-hidden="true">
+                    <defs>
+                      <clipPath id={`catArch${i}`}><path d="M14 300V128C14 78 74 56 120 10c46 46 106 68 106 118v172Z" /></clipPath>
+                    </defs>
+                    <path className="lux-cat-arch-outer" d="M4 300V124C4 70 66 46 120 0c54 46 116 70 116 124v176" />
+                    <g clipPath={`url(#catArch${i})`}>
+                      <rect className="lux-cat-arch-bg" x="0" y="0" width="240" height="300" />
+                      <image className="lux-cat-img" href={categoryPhotos[i] || bottleForCategory(c, i)} x="14" y="10" width="212" height="290"
+                        preserveAspectRatio={categoryPhotos[i] ? 'xMidYMid slice' : 'xMidYMax meet'} />
+                    </g>
+                    <path className="lux-cat-arch-inner" d="M14 300V128C14 78 74 56 120 10c46 46 106 68 106 118v172" />
                   </svg>
-                  <span className="arch-cat-media">
-                    <img src={categoryPhotos[i] || bottleForCategory(c, i)} alt="" loading="lazy" className={categoryPhotos[i] ? 'is-photo' : ''} />
-                  </span>
                 </span>
-                <h3>{c.name}</h3>
-                <span className="arch-cat-count">{c.productCount ? `${c.productCount} ${c.productCount === 1 ? 'fragrance' : 'fragrances'}` : 'Explore the range'}</span>
+                <span className="lux-cat-body">
+                  <span className="lux-cat-index">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{c.name}</h3>
+                  <span className="lux-cat-count">{c.productCount ? `${c.productCount} ${c.productCount === 1 ? 'fragrance' : 'fragrances'}` : 'Explore the range'}</span>
+                  <span className="lux-cat-cta">Explore <span aria-hidden="true">→</span></span>
+                </span>
               </Link>
             ))}
           </div>
         ) : <EmptyState title="Collections are being prepared." description="Rooman’s categories will appear here once the assortment is ready." link="/shop" label="VIEW SHOP" />}
       </div></section>
 
-      {spotlight.length > 0 && (
-        <section className="home-section home-spotlight"><div className="container spotlight-grid">
-          {spotlight.map(({ p, kicker, line }) => (
-            <Link key={p.id} href={productPath(p.slug)} className="spotlight-card">
-              <span className="spotlight-frame" aria-hidden="true" />
-              <span className="spotlight-inner">
-                <span className="spotlight-copy">
-                  <small>{kicker}</small>
-                  <strong>{p.name}</strong>
-                  <span>{line}</span>
-                  <em>Shop now · {currency(p.price)}</em>
-                </span>
-                <span className="spotlight-media"><img src={p.images?.[0]} alt="" loading="lazy" /></span>
-              </span>
-            </Link>
-          ))}
-        </div></section>
-      )}
-
       {bestSellers.length > 0 && (
         <section className="home-section home-bestsellers"><div className="container">
-          <div className="home-heading home-heading-left"><h2>Explore Our Best Sellers</h2></div>
+          <div className="home-heading"><p className="home-kicker">Most Loved</p><h2>Explore Our Best Sellers</h2></div>
           <ProductCarousel products={bestSellers} arrows="top" label="Best sellers" />
           <div className="home-viewall-row"><Link href="/shop?sort=popular" className="home-viewall">View all fragrances →</Link></div>
         </div></section>
       )}
 
       <section className="home-section home-gift"><div className="container">
+        <div className="lux-frame">
+        <span className="lux-corner lux-corner-tl" aria-hidden="true" /><span className="lux-corner lux-corner-br" aria-hidden="true" />
         <Link className="gift-image-banner" href={giftCategory ? categoryPath(giftCategory.slug) : '/shop'}>
           <img
             src="/banners/gift-sets.webp"
@@ -158,14 +140,17 @@ export default async function HomePage() {
             alt="A thoughtful gesture: The Art of Gifting, Perfected. Explore gift sets."
           />
         </Link>
+        </div>
       </div></section>
 
       <section className="home-section home-story" id="our-story"><div className="container home-story-grid">
         <div className="home-story-copy">
+          <span className="lux-corner lux-corner-tl" aria-hidden="true" /><span className="lux-corner lux-corner-br" aria-hidden="true" />
           <p className="home-kicker">A note from Gorakhpur</p>
           <h2>{s.storyHeading || 'More Than a Fragrance. A Legacy.'}</h2>
           <p>{s.story || 'Rooman Perfumes is a fragrance house in Gorakhpur, Uttar Pradesh.'}</p>
           <p>From concentrated Extrait de Parfum sprays to traditional attars, every bottle on our shelves is chosen to be worn, remembered and shared.</p>
+          <div className="home-story-sign"><span>Rooman Perfumes &amp; Attars</span><small>Gorakhpur · Uttar Pradesh</small></div>
           <Link className="home-btn" href="/shop">Discover Rooman</Link>
         </div>
         <div className="home-story-art">
@@ -184,7 +169,7 @@ export default async function HomePage() {
       </div></section>
 
       <section className="home-why" aria-label="Why choose Rooman"><div className="container">
-        <div className="home-heading"><h2>Why Choose Rooman?</h2></div>
+        <div className="home-heading"><p className="home-kicker">The Rooman Promise</p><h2>Why Choose Rooman?</h2></div>
         <div className="why-grid">
           {WHY.map(([icon, a, b]) => (
             <div className="why-item" key={a + b}>
@@ -200,10 +185,11 @@ export default async function HomePage() {
 
       {homeReviews.length > 0 && (
         <section className="home-section home-reviews"><div className="container">
-          <div className="home-heading"><h2>Loved by Our Customers</h2></div>
+          <div className="home-heading"><p className="home-kicker">Testimonials</p><h2>Loved by Our Customers</h2></div>
           <div className="home-review-grid">
             {homeReviews.slice(0, 3).map((r, i) => (
               <article className="home-review" key={i}>
+                <span className="lux-corner lux-corner-tl" aria-hidden="true" /><span className="lux-corner lux-corner-br" aria-hidden="true" />
                 <span className="home-review-quote" aria-hidden="true">“</span>
                 <div className="home-review-stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}<span>{'★'.repeat(5 - r.rating)}</span></div>
                 <p>{r.body}</p>
@@ -217,7 +203,8 @@ export default async function HomePage() {
         </div></section>
       )}
 
-      <section className="home-visit" id="visit"><div className="container home-visit-inner">
+      <section className="home-visit" id="visit"><div className="container"><div className="home-visit-inner">
+        <span className="lux-corner lux-corner-tl" aria-hidden="true" /><span className="lux-corner lux-corner-br" aria-hidden="true" />
         <div>
           <p className="home-kicker">Find us in Gorakhpur</p>
           <h2>Visit Rooman Perfumes</h2>
@@ -229,8 +216,9 @@ export default async function HomePage() {
           {s.hours && <div><small>Store hours</small><strong>{s.hours}</strong></div>}
           {s.phone && <a className="home-btn" href={`tel:${s.phone}`}>Call the store</a>}
           {s.mapsUrl && <a className="home-btn" href={s.mapsUrl} target="_blank" rel="noreferrer">Open maps ↗</a>}
+          <Link className="home-btn home-btn-outline" href="/shop">Shop online</Link>
         </div>
-      </div></section>
+      </div></div></section>
     </div>
   );
 }

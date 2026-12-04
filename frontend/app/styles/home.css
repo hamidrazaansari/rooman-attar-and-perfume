@@ -60,10 +60,11 @@
 .product-card.pc{display:flex;flex-direction:column;height:100%;text-align:left;background:var(--card);border-radius:var(--radius);overflow:hidden;
   border:1px solid rgba(143,112,54,.14);box-shadow:0 8px 22px rgba(60,44,16,.06);transition:transform .45s var(--ease),box-shadow .45s,border-color .45s}
 .product-card.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(60,44,16,.13);border-color:rgba(143,112,54,.32)}
-.pc .pc-media{position:relative;aspect-ratio:4/5;overflow:hidden;border:0;border-radius:0;background:#f3ecdf;box-shadow:none}
+.pc .pc-media{position:relative;aspect-ratio:1/1;overflow:hidden;border:0;border-radius:0;background:#f7f2e6;box-shadow:none}
 .product-card.pc:hover .pc-media{border-color:transparent;box-shadow:none}
 .pc .pc-media>a{display:block;height:100%;padding:0}
-.pc .pc-media .product-image{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1s var(--ease)}
+/* Smaller bottle: the whole photo fits inside the box with space around it; the cream box matches the photo backdrop */
+.pc .pc-media .product-image{width:100%;height:100%;object-fit:contain;object-position:center;padding:18px 26px 10px;transition:transform 1s var(--ease)}
 .product-card.pc:hover .product-image{transform:scale(1.06)}
 .pc-badge{position:absolute;top:12px;left:12px;z-index:2;padding:5px 11px;border-radius:20px;background:rgba(11,10,8,.85);color:var(--gold-light);font:500 9.5px var(--ui);letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(6px)}
 .pc-badge-muted{background:rgba(90,84,74,.85);color:#fff}
@@ -94,34 +95,9 @@
 .home .luxe-categories{padding:60px 0}
 .luxe-categories .home-heading h2{color:#f6ecd6}
 
-/* ---------- Spotlight promo cards (offset gold frame) ---------- */
-.home-spotlight{background:var(--cream)}
-.spotlight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;padding:14px 14px 0}
-.spotlight-card{position:relative;display:block}
-.spotlight-frame{position:absolute;inset:-14px 14px 14px -14px;border:2px solid transparent;border-image:var(--gold-grad) 1;pointer-events:none;transition:inset .5s var(--ease)}
-.spotlight-card:hover .spotlight-frame{inset:-8px 8px 8px -8px}
-.spotlight-inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:300px;overflow:hidden;
-  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(198,150,72,.28),transparent 70%),linear-gradient(135deg,#1b1711,#0b0a08);color:#f3e8d1;box-shadow:0 24px 50px rgba(20,16,8,.25)}
-.spotlight-copy{display:flex;flex-direction:column;align-items:flex-start;padding:34px}
-.spotlight-copy small{font:500 10px var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light)}
-.spotlight-copy strong{margin-top:10px;font:400 clamp(30px,3vw,42px)/1.05 var(--serif);color:#fff6e0}
-.spotlight-copy>span{margin-top:10px;font-size:13.5px;line-height:1.6;color:rgba(243,232,209,.75)}
-.spotlight-copy em{margin-top:20px;padding:10px 16px;border-radius:4px;background:var(--gold-grad);background-size:170% 100%;color:var(--noir);font:600 10.5px var(--ui);font-style:normal;letter-spacing:.14em;text-transform:uppercase;transition:background-position .5s}
-.spotlight-card:hover .spotlight-copy em{background-position:100% 0}
-.spotlight-media{position:relative;align-self:stretch;overflow:hidden;background:#f7f2e6;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
-/* Bottle shown whole, with breathing space above and below; the cream panel matches the photo backdrop */
-.spotlight-media img{position:absolute;top:24px;bottom:24px;left:0;width:100%;height:calc(100% - 48px);object-fit:contain;object-position:70% center;transition:transform .8s var(--ease)}
-.spotlight-card:hover .spotlight-media img{transform:scale(1.05)}
-
 /* ---------- Best sellers (dark patterned band) ---------- */
-.home-bestsellers{position:relative;background:
-  radial-gradient(ellipse 50% 60% at 85% 0%,rgba(198,150,72,.16),transparent 70%),
-  repeating-linear-gradient(45deg,rgba(214,180,112,.035) 0 1px,transparent 1px 22px),
-  repeating-linear-gradient(-45deg,rgba(214,180,112,.035) 0 1px,transparent 1px 22px),
-  #120f0a}
-.home-bestsellers .home-heading h2{color:#f6ecd6}
-.home-bestsellers .product-card.pc{border-color:rgba(214,180,112,.18);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.home-bestsellers{position:relative;background:var(--paper)}
+.home-bestsellers .home-viewall{color:var(--gold-deep);border-bottom-color:rgba(143,112,54,.45)}
 
 /* ---------- Gift banner ---------- */
 .home-gift{padding-bottom:20px}
@@ -215,7 +191,6 @@
   .home-section{padding:46px 0}
   .home-features-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
   .home-feature{justify-content:flex-start}
-  .spotlight-grid{grid-template-columns:1fr;gap:40px}
   .home-story-grid{grid-template-columns:1fr;gap:34px}
   .home-story-art svg{margin:0 auto;max-width:340px}
   .home-review-grid{grid-template-columns:1fr}
@@ -247,10 +222,7 @@
   .pc-add .icon{width:14px;height:14px}
   .pc-wish{width:30px;height:30px}
   .pc-badge{font-size:8px;padding:4px 8px;top:8px;left:8px}
-  .spotlight-inner{grid-template-columns:1.1fr .9fr;min-height:220px}
-  .spotlight-copy{padding:22px 18px}
-  .spotlight-copy>span{font-size:12px}
-  .spotlight-media img{top:16px;bottom:16px;height:calc(100% - 32px)}
+  .pc .pc-media .product-image{padding:12px 14px 6px}
   .why-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}
   .why-seal{width:78px;height:78px}
   .why-seal .home-icon{width:30px;height:30px}
@@ -260,6 +232,98 @@
   .site-footer.rf{padding-top:44px}
 }
 @media(prefers-reduced-motion:reduce){
-  .product-card.pc,.pc .product-image,.spotlight-frame,.spotlight-media img,.why-seal{transition:none}
+  .product-card.pc,.pc .product-image,.why-seal{transition:none}
   .product-card.pc:hover,.product-card.pc:hover .product-image{transform:none}
 }
+
+/* =====================================================================
+   Premium pass: one visual language across the homepage
+   (gold hairline frames + corner accents, gold kickers, dark gold-lit panels)
+   ===================================================================== */
+
+/* Shared gold corner accents */
+.lux-corner{position:absolute;z-index:2;width:22px;height:22px;border:0 solid var(--gold);opacity:.8;pointer-events:none;transition:width .5s var(--ease),height .5s var(--ease),opacity .4s}
+.lux-corner-tl{top:10px;left:10px;border-width:1px 0 0 1px}
+.lux-corner-br{right:10px;bottom:10px;border-width:0 1px 1px 0}
+
+/* Headings: gold kicker above every title */
+.home-heading .home-kicker{margin-bottom:10px}
+.luxe-categories .home-kicker,.home-why .home-kicker{color:var(--gold-light)}
+
+/* Feature strip -> dark band with gold-ringed icons */
+.home-features{background:linear-gradient(180deg,#14110c,#0b0a08);border-bottom:1px solid var(--noir-line)}
+.home-features-row{padding:20px 0}
+.home-feature{position:relative}
+.home-feature+.home-feature:before{content:'';position:absolute;left:-8px;top:18%;bottom:18%;width:1px;background:linear-gradient(180deg,transparent,rgba(214,180,112,.4),transparent)}
+.home-feature-icon{background:transparent;border:1px solid rgba(214,180,112,.55);color:var(--gold-light);box-shadow:inset 0 0 0 4px rgba(214,180,112,.06)}
+.home-feature strong{color:#f6ecd6;letter-spacing:.04em}
+.home-feature small{color:rgba(234,214,170,.6)}
+
+/* Collection: soft arabesque wash */
+.home-collection{background:
+  radial-gradient(ellipse 60% 50% at 50% 0%,rgba(198,161,91,.12),transparent 70%),var(--cream)}
+
+/* Product cards: gold hairline frame around the photo */
+.product-card.pc{border-color:rgba(198,161,91,.28)}
+.pc .pc-media:after{content:'';position:absolute;inset:8px;border:1px solid rgba(198,161,91,.22);pointer-events:none;transition:inset .5s var(--ease),border-color .5s}
+.product-card.pc:hover .pc-media:after{inset:12px;border-color:rgba(198,161,91,.5)}
+.pc .pc-media{background:radial-gradient(ellipse 70% 60% at 50% 45%,#fffdf8 0%,#f4ecdd 80%)}
+.pc-body{border-top:1px solid rgba(198,161,91,.18)}
+
+/* Best sellers: light, framed by gold rules */
+.home-bestsellers{background:var(--paper);border-block:1px solid rgba(198,161,91,.18)}
+.home-bestsellers .carousel-arrows-top .carousel-btn{top:-74px}
+
+/* Gift banner: offset gold frame with corners */
+.lux-frame{position:relative;padding:14px}
+.lux-frame:before{content:'';position:absolute;inset:0;border:1px solid rgba(198,161,91,.5);pointer-events:none}
+.lux-frame .lux-corner-tl{top:-5px;left:-5px}
+.lux-frame .lux-corner-br{right:-5px;bottom:-5px}
+.lux-frame .lux-corner{width:30px;height:30px;border-width:2px 0 0 2px}
+.lux-frame .lux-corner-br{border-width:0 2px 2px 0}
+.home .lux-frame .gift-image-banner{border-radius:0}
+.lux-frame:hover .lux-corner{width:46px;height:46px}
+
+/* Story: framed text panel with a signature */
+.home-story-copy{position:relative;padding:46px 44px;border:1px solid rgba(198,161,91,.3);background:linear-gradient(180deg,rgba(255,253,248,.9),rgba(246,239,226,.9))}
+.home-story-copy:before{content:'';position:absolute;inset:8px;border:1px solid rgba(198,161,91,.14);pointer-events:none}
+.home-story-sign{display:flex;flex-direction:column;margin-top:26px;padding-top:18px;border-top:1px solid rgba(198,161,91,.3)}
+.home-story-sign span{font:italic 400 24px var(--serif);color:var(--gold-deep)}
+.home-story-sign small{margin-top:2px;font:500 9.5px var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+/* Why choose: gold rule under each label */
+.why-label:after{content:'';display:block;width:24px;height:1px;margin:10px auto 0;background:var(--gold);opacity:.6}
+
+/* Reviews: gold-framed cards */
+.home-review{border-color:rgba(198,161,91,.3);border-radius:0;transition:transform .5s var(--ease),box-shadow .5s,border-color .5s}
+.home-review:before{content:'';position:absolute;inset:8px;border:1px solid rgba(198,161,91,.12);pointer-events:none}
+.home-review:hover{transform:translateY(-5px);border-color:rgba(198,161,91,.55);box-shadow:0 22px 44px rgba(60,44,16,.12)}
+.home-review:hover .lux-corner{width:34px;height:34px;opacity:1}
+.home-review-quote{color:rgba(198,161,91,.35)}
+
+/* Visit: dark gold-lit card */
+.home-visit{padding:56px 0;background:var(--paper)}
+.home-visit-inner{position:relative;padding:44px 48px;overflow:hidden;
+  background:radial-gradient(ellipse 50% 90% at 100% 50%,rgba(198,150,72,.2),transparent 70%),linear-gradient(135deg,#1c1710,#0b0a08);
+  border:1px solid rgba(214,180,112,.3);box-shadow:0 30px 60px rgba(20,16,8,.2)}
+.home-visit-inner:before{content:'';position:absolute;inset:8px;border:1px solid rgba(214,180,112,.12);pointer-events:none}
+.home-visit h2{color:#f6ecd6}
+.home-visit .home-kicker{color:var(--gold-light)}
+.home-visit-inner>div:first-of-type p:not(.home-kicker){margin:12px 0 0;color:rgba(243,232,209,.65)}
+.home-visit-facts{background:rgba(255,255,255,.03);border-color:rgba(214,180,112,.25)}
+.home-visit-facts small{color:var(--gold-light)}
+.home-visit-facts strong{color:#f6ecd6}
+.home-btn-outline{background:transparent;color:var(--gold-light);border-color:rgba(214,180,112,.55)}
+.home-btn-outline:hover{background:var(--gold-grad);color:var(--noir);border-color:transparent}
+
+@media(max-width:900px){
+  .home-feature+.home-feature:before{display:none}
+  .home-story-copy{padding:34px 26px}
+  .home-visit-inner{padding:32px 26px}
+}
+@media(max-width:680px){
+  .lux-frame{padding:8px}
+  .lux-frame .lux-corner{width:20px;height:20px}
+  .home-story-sign span{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.lux-corner,.home-review,.pc .pc-media:after{transition:none}.home-review:hover{transform:none}}
