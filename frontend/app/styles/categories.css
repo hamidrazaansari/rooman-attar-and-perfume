@@ -1,0 +1,137 @@
+/* Home "Find Your Fragrance": four classic arched cards in one row. */
+
+.classic-cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+
+.classic-cat{
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  min-height:410px;padding:34px 18px 30px;overflow:hidden;
+  /* Large radii are scaled down by the browser into a true semicircle on any card width. */
+  border:1px solid rgba(214,180,112,.34);border-radius:600px 600px 3px 3px;
+  background:
+    radial-gradient(ellipse 70% 42% at 50% 34%,rgba(214,170,90,.17),transparent 72%),
+    linear-gradient(180deg,#1b1711 0%,#100e0a 100%);
+  color:#f3e8d1;
+  transition:opacity .9s var(--ease),transform .55s var(--ease),border-color .4s,box-shadow .55s;
+}
+.classic-cat-frame{position:absolute;inset:9px;border:1px solid rgba(214,180,112,.16);border-radius:600px 600px 2px 2px;pointer-events:none;transition:border-color .4s}
+
+.classic-cat-numeral{position:relative;margin-top:8px;font:italic 400 15px var(--serif);letter-spacing:.24em;color:rgba(226,196,135,.75)}
+
+.classic-cat-media{position:relative;flex:1;width:100%;min-height:150px;margin:12px 0 4px;display:grid;place-items:end center}
+.classic-cat-media:after{content:'';position:absolute;bottom:-5px;left:50%;width:62%;height:14px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(226,190,120,.34),transparent 70%)}
+.classic-cat-media img{position:relative;z-index:1;height:150px;width:auto;
+  filter:drop-shadow(0 16px 18px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(226,186,110,.14));transition:transform .7s var(--ease)}
+
+/* Real product photo: shown inside a small gold-edged arch window */
+.classic-cat-media.is-photo{place-items:center}
+.classic-cat-media.is-photo:after{display:none}
+.classic-cat-media.is-photo img{width:150px;height:190px;object-fit:cover;object-position:center 40%;
+  border:1px solid rgba(214,180,112,.55);border-radius:600px 600px 4px 4px;
+  filter:none;box-shadow:0 18px 34px rgba(0,0,0,.55),0 0 0 5px rgba(214,180,112,.08)}
+
+.classic-cat-ornament{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:#c9a865;font-size:9px}
+.classic-cat-ornament:before,.classic-cat-ornament:after{content:'';width:30px;height:1px;background:linear-gradient(90deg,transparent,rgba(214,180,112,.7))}
+.classic-cat-ornament:after{transform:scaleX(-1)}
+
+.classic-cat h3{margin:0;font:400 25px/1.12 var(--serif);letter-spacing:.02em;color:#f6ecd6}
+.classic-cat-count{margin-top:9px;font:400 9px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(234,214,170,.6)}
+.classic-cat-cta{margin-top:20px;padding-bottom:5px;border-bottom:1px solid rgba(214,180,112,.45);
+  font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#e2c487;transition:color .3s,border-color .3s}
+
+.classic-cat:hover,.classic-cat:focus-visible{transform:translateY(-6px);border-color:rgba(226,190,120,.72);box-shadow:0 26px 50px rgba(0,0,0,.45)}
+.classic-cat:hover .classic-cat-frame{border-color:rgba(214,180,112,.32)}
+.classic-cat:hover .classic-cat-media img{transform:translateY(-8px)}
+.classic-cat:hover .classic-cat-cta{color:#fff1cc;border-color:#e2c487}
+
+@media(max-width:1160px){
+  .classic-cat{min-height:370px}
+  .classic-cat-media img{height:130px}
+  .classic-cat-media.is-photo img{width:128px;height:165px}
+  .classic-cat h3{font-size:22px}
+}
+@media(max-width:900px){
+  .classic-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media(max-width:680px){
+  .classic-cat-grid{gap:10px}
+  .classic-cat{min-height:300px;padding:24px 10px 20px}
+  .classic-cat-frame{inset:6px}
+  .classic-cat-numeral{margin-top:4px;font-size:12px}
+  .classic-cat-media{min-height:100px;margin-top:8px}
+  .classic-cat-media img{height:100px}
+  .classic-cat-media.is-photo img{width:96px;height:124px}
+  .classic-cat-ornament{margin:12px 0 8px}
+  .classic-cat-ornament:before,.classic-cat-ornament:after{width:20px}
+  .classic-cat h3{font-size:18px}
+  .classic-cat-count{font-size:8px;letter-spacing:.18em}
+  .classic-cat-cta{margin-top:12px;font-size:8px;letter-spacing:.26em}
+}
+@media(prefers-reduced-motion:reduce){
+  .classic-cat,.classic-cat-media img{transition:none}
+  .classic-cat:hover,.classic-cat:hover .classic-cat-media img{transform:none}
+}
+
+/* Light theme for the "Find Your Fragrance" section (ivory & champagne gold, matches the header and page) */
+.luxe-categories{background:linear-gradient(180deg,var(--ivory) 0%,var(--paper) 100%);color:var(--ink);border-bottom:1px solid var(--line)}
+.luxe-categories:before{background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(198,161,91,.14),transparent 70%)}
+.luxe-categories .section-heading h2{color:var(--ink)}
+.luxe-categories .eyebrow{color:var(--gold-deep)}
+.luxe-categories .section-heading p{color:var(--muted)}
+.luxe-categories .empty-state{border-color:var(--line);color:var(--ink)}
+.luxe-categories .empty-state h3{color:var(--ink)}
+
+.luxe-categories .classic-cat{
+  border-color:rgba(143,112,54,.32);color:var(--ink);
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 34%,rgba(214,180,112,.18),transparent 72%),
+    linear-gradient(180deg,#fffdf8 0%,#f6efe2 100%);
+  box-shadow:0 10px 30px rgba(60,44,16,.06)}
+.luxe-categories .classic-cat-frame{border-color:rgba(143,112,54,.18)}
+.luxe-categories .classic-cat-numeral{color:var(--gold-deep)}
+.luxe-categories .classic-cat-ornament{color:var(--gold)}
+.luxe-categories .classic-cat-ornament:before,.luxe-categories .classic-cat-ornament:after{background:linear-gradient(90deg,transparent,rgba(143,112,54,.6))}
+.luxe-categories .classic-cat h3{color:var(--ink)}
+.luxe-categories .classic-cat-count{color:var(--muted)}
+.luxe-categories .classic-cat-cta{color:var(--gold-deep);border-color:rgba(143,112,54,.45)}
+.luxe-categories .classic-cat-media.is-photo img{border-color:rgba(143,112,54,.4);box-shadow:0 16px 30px rgba(60,44,16,.14),0 0 0 5px rgba(198,161,91,.1)}
+.luxe-categories .classic-cat-media:not(.is-photo) img{filter:drop-shadow(0 14px 16px rgba(60,44,16,.25))}
+.luxe-categories .classic-cat:hover,.luxe-categories .classic-cat:focus-visible{border-color:rgba(143,112,54,.6);box-shadow:0 24px 46px rgba(60,44,16,.14)}
+.luxe-categories .classic-cat:hover .classic-cat-frame{border-color:rgba(143,112,54,.32)}
+.luxe-categories .classic-cat:hover .classic-cat-cta{color:var(--ink);border-color:var(--gold-deep)}
+
+/* Home "Explore the Collections": compact two-column editorial tiles with a real bottle photo */
+.luxe-collections .section-heading{margin-bottom:24px}
+.collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.collection-tile{position:relative;display:flex;align-items:center;gap:22px;min-height:0;padding:14px 22px 14px 14px;
+  border:1px solid rgba(143,112,54,.22);background:linear-gradient(120deg,#fffdf8 0%,#f6efe2 100%);
+  transition:border-color .4s,box-shadow .5s,transform .5s var(--ease)}
+.collection-tile:before{content:'';position:absolute;inset:5px;border:1px solid rgba(143,112,54,.1);pointer-events:none;transition:border-color .4s}
+.collection-tile:nth-child(odd):last-child{grid-column:1/-1}
+.collection-tile-media{flex:none;width:92px;height:116px;display:grid;place-items:center;overflow:hidden;
+  border:1px solid rgba(143,112,54,.35);border-radius:600px 600px 3px 3px;background:#f7f2e6}
+.collection-tile-media img{width:100%;height:100%;object-fit:cover;object-position:center 42%;transition:transform .8s var(--ease)}
+.collection-tile-mark{font:400 30px var(--serif);color:var(--gold-deep)}
+.collection-tile-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.collection-tile-index{font:italic 400 13px var(--serif);letter-spacing:.2em;color:var(--gold-deep);margin-bottom:4px}
+.collection-tile h3{margin:0;font:400 clamp(22px,1.9vw,27px)/1.15 var(--serif);color:var(--ink);transition:color .3s}
+.collection-tile p{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.collection-tile-cta{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding-bottom:3px;border-bottom:1px solid rgba(143,112,54,.4);
+  font:500 9px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep);transition:gap .35s var(--ease),color .3s}
+.collection-tile:hover{border-color:rgba(143,112,54,.5);box-shadow:0 18px 40px rgba(60,44,16,.1);transform:translateY(-3px)}
+.collection-tile:hover:before{border-color:rgba(143,112,54,.22)}
+.collection-tile:hover h3{color:var(--gold-deep)}
+.collection-tile:hover .collection-tile-media img{transform:scale(1.06)}
+.collection-tile:hover .collection-tile-cta{gap:13px;color:var(--ink)}
+@media(max-width:900px){
+  .collection-grid{grid-template-columns:1fr;gap:10px}
+  .collection-tile:nth-child(odd):last-child{grid-column:auto}
+}
+@media(max-width:680px){
+  .collection-tile{gap:14px;padding:10px 14px 10px 10px}
+  .collection-tile-media{width:70px;height:88px}
+  .collection-tile h3{font-size:19px}
+  .collection-tile p{font-size:11px;margin-top:3px}
+  .collection-tile-cta{margin-top:7px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.collection-tile,.collection-tile-media img{transition:none}.collection-tile:hover{transform:none}}

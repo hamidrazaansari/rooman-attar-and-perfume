@@ -1,0 +1,17 @@
+{
+  "name": "rooman-perfumes-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ROOMAN PERFUMES storefront (Next.js)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "bottles": "node tools/bottles.mjs",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "rooman-perfumes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ROOMAN PERFUMES: Next.js demo storefront (frontend/)",
+  "scripts": {
+    "setup": "npm --prefix frontend install",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend start"
+  }
+}

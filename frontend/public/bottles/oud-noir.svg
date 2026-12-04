@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="400" height="640"><defs>
+  <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#4a3512"/><stop offset=".16" stop-color="#9c7a34"/><stop offset=".38" stop-color="#ecd294"/>
+  <stop offset=".5" stop-color="#fff6d8"/><stop offset=".6" stop-color="#d9b462"/><stop offset=".84" stop-color="#7f6128"/><stop offset="1" stop-color="#3e2c0f"/></linearGradient>
+  <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1c06" stop-opacity=".45"/></linearGradient>
+  <radialGradient id="goldBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff8e0"/><stop offset=".25" stop-color="#f0d38d"/><stop offset=".6" stop-color="#b58d3c"/><stop offset="1" stop-color="#4d3711"/></radialGradient>
+  <linearGradient id="lacquer" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".3" stop-color="#2b2926"/><stop offset=".45" stop-color="#6a655d"/><stop offset=".55" stop-color="#26241f"/><stop offset="1" stop-color="#040404"/></linearGradient>
+  <linearGradient id="glass" x1="0" x2="1">
+    <stop offset="0" stop-color="#fffaf0" stop-opacity=".42"/><stop offset=".1" stop-color="#fffaf0" stop-opacity=".12"/>
+    <stop offset=".55" stop-color="#fffaf0" stop-opacity=".05"/><stop offset=".88" stop-color="#fffaf0" stop-opacity=".18"/><stop offset="1" stop-color="#fffaf0" stop-opacity=".4"/>
+  </linearGradient>
+  <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d89a4a"/><stop offset="0.3333333333333333" stop-color="#8b4a16"/><stop offset="0.6666666666666666" stop-color="#3d1a06"/><stop offset="1" stop-color="#170802"/></linearGradient>
+  <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+  <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".75"/><stop offset=".8" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <path d="M94 222 H306 Q320 222 320 236 V590 Q320 606 304 606 H96 Q80 606 80 590 V236 Q80 222 94 222 Z" fill="#1a1410" opacity=".55"/>
+      
+  <clipPath id="body"><path d="M94 222 H306 Q320 222 320 236 V590 Q320 606 304 606 H96 Q80 606 80 590 V236 Q80 222 94 222 Z"/></clipPath>
+  <g clip-path="url(#body)">
+    <rect x="0" y="268" width="400" height="640" fill="url(#liquid)"/>
+    <ellipse cx="200" cy="268" rx="190" ry="9" fill="#fff" opacity=".28"/>
+    <rect x="0" y="0" width="400" height="640" fill="url(#shade)"/>
+    <ellipse cx="200" cy="408" rx="120" ry="150" fill="url(#glow)"/>
+    
+    <rect x="98" y="250" width="10" height="320" rx="5" fill="url(#streak)" opacity="0.8"/><rect x="296" y="250" width="6" height="320" rx="3" fill="url(#streak)" opacity="0.5"/>
+  </g>
+  <path d="M94 222 H306 Q320 222 320 236 V590 Q320 606 304 606 H96 Q80 606 80 590 V236 Q80 222 94 222 Z" fill="url(#glass)" stroke="#fff6e2" stroke-opacity=".7" stroke-width="2.5"/>
+      <rect x="166" y="194" width="68" height="30" rx="3" fill="url(#gold)"/><rect x="166" y="194" width="68" height="30" rx="3" fill="url(#goldV)"/>
+      <rect x="118" y="40" width="164" height="158" rx="8" fill="url(#lacquer)"/>
+      <rect x="118" y="40" width="164" height="158" rx="8" fill="url(#goldV)" opacity=".5"/>
+      <rect x="136" y="50" width="8" height="138" rx="4" fill="#fff" opacity=".18"/>
+      <rect x="118" y="160" width="164" height="18" fill="url(#gold)"/><rect x="118" y="160" width="164" height="18" fill="url(#goldV)"/>
+      
+  <rect x="140" y="382" width="120" height="96" fill="#140d06" fill-opacity=".35" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="146" y="388" width="108" height="84" fill="none" stroke="#f3dca3" stroke-opacity=".45" stroke-width="1"/>
+  <text x="200" y="433.84000000000003" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="25.0" letter-spacing="3" fill="#f7e4b0">OUD</text>
+  <text x="200" y="456.88" text-anchor="middle" font-family="Georgia,serif" font-size="9.6" letter-spacing="2" fill="#f7e4b0" fill-opacity=".85">ROOMAN</text></svg>

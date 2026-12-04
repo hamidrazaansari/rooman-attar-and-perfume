@@ -1,0 +1,4 @@
+/* PNG bottle artwork (public/bottles, made by tools/bottles.mjs) in place of the old CSS-drawn bottles. */
+
+/* Products without a photo yet. */
+.product-placeholder-bottle{position:relative;height:60%;max-height:260px;width:auto;object-fit:contain;opacity:.92;filter:drop-shadow(0 18px 20px rgba(54,43,27,.22))}

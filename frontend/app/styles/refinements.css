@@ -1,0 +1,14 @@
+.nav-menu-wrap{position:relative;height:100%;display:flex;align-items:center}
+.nav-menu-caret{margin-left:5px;color:#937841;font-size:12px}
+.nav-dropdown{position:absolute;top:calc(100% - 13px);left:-20px;min-width:190px;padding:9px;background:var(--paper);border:1px solid var(--line);box-shadow:0 13px 30px rgba(0,0,0,.11);opacity:0;visibility:hidden;transform:translateY(7px);transition:opacity .2s,transform .2s,visibility .2s}
+.nav-menu-wrap:hover .nav-dropdown,.nav-menu-wrap:focus-within .nav-dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-dropdown a{display:block;padding:9px 10px;color:#4f4a40;font-size:10px;letter-spacing:.05em}
+.nav-dropdown a:hover{background:#f0ece2;color:#8d7040}
+.product-placeholder{background:radial-gradient(ellipse at 50% 50%,rgba(201,164,92,.16),transparent 45%),linear-gradient(150deg,#f4f0e7,#e9e3d7)}
+.product-placeholder-mark{width:82px;height:82px;border:1px solid #b7a171;border-radius:50%;background:radial-gradient(circle,rgba(211,184,125,.2),transparent 62%);font:29px var(--serif)}
+.product-placeholder-mark:before{top:10px;left:10px;width:60px;height:60px;border:1px solid rgba(183,161,113,.36);border-radius:50%;background:transparent}
+.product-placeholder-mark:after{position:absolute;content:'';width:10px;height:10px;border:1px solid #a78c57;transform:rotate(45deg)}
+.product-placeholder-label{bottom:12px;color:#756b56;letter-spacing:.11em}
+.nav-link{font-size:9px}
+@media(max-width:1160px){.header-top{padding:0 23px}.header-top>.brand{grid-column:2;grid-row:1}.header-actions{grid-column:3;grid-row:1}.main-nav{display:none}.mobile-menu-button{display:grid;grid-column:1;grid-row:1;justify-self:start}.mobile-nav{position:absolute;top:100%;left:0;right:0;display:block;max-height:0;overflow:hidden;background:var(--paper);border-bottom:0 solid var(--line);transition:max-height .32s var(--ease),border-width .2s}.mobile-nav.open{max-height:75vh;overflow:auto;border-bottom-width:1px}.mobile-nav-inner{padding:11px 25px 20px;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.mobile-nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.08em;text-transform:uppercase}}
+@media(max-width:680px){.header-top{height:66px;padding:0 13px}.mobile-nav-inner{padding-inline:18px}.product-placeholder-mark{width:68px;height:68px;font-size:25px}.product-placeholder-mark:before{width:50px;height:50px;top:8px;left:8px}}

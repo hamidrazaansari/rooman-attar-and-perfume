@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="400" height="640"><defs>
+  <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#4a3512"/><stop offset=".16" stop-color="#9c7a34"/><stop offset=".38" stop-color="#ecd294"/>
+  <stop offset=".5" stop-color="#fff6d8"/><stop offset=".6" stop-color="#d9b462"/><stop offset=".84" stop-color="#7f6128"/><stop offset="1" stop-color="#3e2c0f"/></linearGradient>
+  <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1c06" stop-opacity=".45"/></linearGradient>
+  <radialGradient id="goldBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff8e0"/><stop offset=".25" stop-color="#f0d38d"/><stop offset=".6" stop-color="#b58d3c"/><stop offset="1" stop-color="#4d3711"/></radialGradient>
+  <linearGradient id="lacquer" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".3" stop-color="#2b2926"/><stop offset=".45" stop-color="#6a655d"/><stop offset=".55" stop-color="#26241f"/><stop offset="1" stop-color="#040404"/></linearGradient>
+  <linearGradient id="glass" x1="0" x2="1">
+    <stop offset="0" stop-color="#fffaf0" stop-opacity=".42"/><stop offset=".1" stop-color="#fffaf0" stop-opacity=".12"/>
+    <stop offset=".55" stop-color="#fffaf0" stop-opacity=".05"/><stop offset=".88" stop-color="#fffaf0" stop-opacity=".18"/><stop offset="1" stop-color="#fffaf0" stop-opacity=".4"/>
+  </linearGradient>
+  <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3dc"/><stop offset="0.3333333333333333" stop-color="#f2879f"/><stop offset="0.6666666666666666" stop-color="#c4405f"/><stop offset="1" stop-color="#6d1430"/></linearGradient>
+  <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+  <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".75"/><stop offset=".8" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      
+  <clipPath id="body"><path d="M200 262 C300 262 352 352 352 438 C352 540 290 606 200 606 C110 606 48 540 48 438 C48 352 100 262 200 262 Z"/></clipPath>
+  <g clip-path="url(#body)">
+    <rect x="0" y="340" width="400" height="640" fill="url(#liquid)"/>
+    <ellipse cx="200" cy="340" rx="190" ry="9" fill="#fff" opacity=".28"/>
+    <rect x="0" y="0" width="400" height="640" fill="url(#shade)"/>
+    <ellipse cx="200" cy="480" rx="120" ry="150" fill="url(#glow)"/>
+    
+    <rect x="86" y="360" width="13" height="170" rx="6.5" fill="url(#streak)" opacity="1"/><rect x="104" y="330" width="5" height="120" rx="2.5" fill="url(#streak)" opacity="0.5"/><rect x="306" y="380" width="7" height="140" rx="3.5" fill="url(#streak)" opacity="0.6"/>
+  </g>
+  <path d="M200 262 C300 262 352 352 352 438 C352 540 290 606 200 606 C110 606 48 540 48 438 C48 352 100 262 200 262 Z" fill="url(#glass)" stroke="#fff6e2" stroke-opacity=".7" stroke-width="2.5"/>
+      <rect x="178" y="226" width="44" height="44" fill="url(#glass)" stroke="#fff6e2" stroke-opacity=".6" stroke-width="2"/>
+      <rect x="164" y="208" width="72" height="26" rx="5" fill="url(#gold)"/><rect x="164" y="208" width="72" height="26" rx="5" fill="url(#goldV)"/>
+      <circle cx="200" cy="140" r="74" fill="url(#goldBall)"/>
+      <ellipse cx="176" cy="112" rx="22" ry="14" fill="#fff" opacity=".45"/>
+      <text x="200" y="470" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#fff4e6" fill-opacity=".85">R</text>
+      <text x="200" y="500" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="5" fill="#fff4e6" fill-opacity=".8">ROSE</text></svg>

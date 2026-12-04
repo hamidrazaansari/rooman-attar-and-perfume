@@ -1,0 +1,388 @@
+{
+  "site": {
+    "announcement": "A fragrance for every moment",
+    "store": {
+      "name": "ROOMAN PERFUMES",
+      "location": "Gorakhpur, Uttar Pradesh, India",
+      "address": "",
+      "phone": "",
+      "whatsapp": "",
+      "hours": "",
+      "mapsUrl": "",
+      "instagram": "",
+      "facebook": "",
+      "storyHeading": "More Than a Fragrance. A Legacy.",
+      "story": "Rooman Perfumes is based in Gorakhpur, Uttar Pradesh. The story belongs to Rooman; verified details about its journey will be told here in its own words."
+    },
+    "checkout": {
+      "shippingConfigured": false,
+      "shippingPaise": null,
+      "codEnabled": false,
+      "onlineEnabled": false
+    },
+    "whatsapp": "",
+    "categories": [
+      {
+        "id": "attar",
+        "name": "Attars",
+        "slug": "attar",
+        "description": "",
+        "sort_order": 0,
+        "active": true,
+        "product_count": 0,
+        "productCount": 0
+      },
+      {
+        "id": "perfumes",
+        "name": "Premium Perfumes",
+        "slug": "perfumes",
+        "description": "",
+        "sort_order": 1,
+        "active": true,
+        "product_count": 4,
+        "productCount": 4
+      },
+      {
+        "id": "arabic-fragrances",
+        "name": "Arabic Fragrances",
+        "slug": "arabic-fragrances",
+        "description": "",
+        "sort_order": 2,
+        "active": true,
+        "product_count": 1,
+        "productCount": 1
+      },
+      {
+        "id": "oud-collection",
+        "name": "Oud Collection",
+        "slug": "oud-collection",
+        "description": "",
+        "sort_order": 3,
+        "active": true,
+        "product_count": 1,
+        "productCount": 1
+      },
+      {
+        "id": "perfume-sprays",
+        "name": "Perfume Sprays",
+        "slug": "perfume-sprays",
+        "description": "",
+        "sort_order": 4,
+        "active": true,
+        "product_count": 0,
+        "productCount": 0
+      },
+      {
+        "id": "gift-sets",
+        "name": "Gift Sets",
+        "slug": "gift-sets",
+        "description": "",
+        "sort_order": 5,
+        "active": true,
+        "product_count": 0,
+        "productCount": 0
+      }
+    ],
+    "banners": [
+      {
+        "eyebrow": "THE ROOMAN EDIT",
+        "headline": "Find Your Signature Fragrance",
+        "body": "Discover exceptional perfumes and timeless attars, thoughtfully selected for every moment.",
+        "imageUrl": "",
+        "buttonText": "SHOP NOW",
+        "buttonUrl": "/shop"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "c71d172a-bcd1-4bad-ac57-ef443ec97895",
+      "name": "Bin Sheikh",
+      "slug": "bin-sheikh",
+      "description": "Bin Sheikh is an Extrait de Parfum from Rooman Perfumes & Attar, Gorakhpur, presented in a 50 ml bottle.\nVisit the store in Gorakhpur to experience it in person before you choose.",
+      "notes": [],
+      "images": [
+        "/media/products/bin-sheikh.webp"
+      ],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "price": 800,
+          "stock": 3
+        }
+      ],
+      "price": 800,
+      "compareAtPrice": null,
+      "stock": 3,
+      "featured": true,
+      "created_at": "2026-12-02T18:22:50.365Z",
+      "category": {
+        "name": "Arabic Fragrances",
+        "slug": "arabic-fragrances"
+      },
+      "sold": 0
+    },
+    {
+      "id": "6b3209ac-2186-45d3-89b2-280a2f2170f0",
+      "name": "Blue De Ty",
+      "slug": "blue-de-ty",
+      "description": "Blue De Ty is an Extrait de Parfum from Rooman Perfumes & Attar, Gorakhpur, presented in a 50 ml bottle.\nVisit the store in Gorakhpur to experience it in person before you choose.",
+      "notes": [],
+      "images": [
+        "/media/products/blue-de-ty.webp"
+      ],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "price": 700,
+          "stock": 4
+        }
+      ],
+      "price": 700,
+      "compareAtPrice": null,
+      "stock": 4,
+      "featured": true,
+      "created_at": "2026-12-02T18:22:50.354Z",
+      "category": {
+        "name": "Premium Perfumes",
+        "slug": "perfumes"
+      },
+      "sold": 0
+    },
+    {
+      "id": "bdbfb6d8-262f-4ffc-aa06-3e5536e7abbe",
+      "name": "Aristocrat",
+      "slug": "aristocrat",
+      "description": "Aristocrat is an Extrait de Parfum from Rooman Perfumes & Attar, Gorakhpur, presented in a 50 ml bottle.\nVisit the store in Gorakhpur to experience it in person before you choose.",
+      "notes": [],
+      "images": [
+        "/media/products/aristocrat.webp"
+      ],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "price": 900,
+          "stock": 5
+        }
+      ],
+      "price": 900,
+      "compareAtPrice": null,
+      "stock": 5,
+      "featured": true,
+      "created_at": "2026-12-02T18:22:50.342Z",
+      "category": {
+        "name": "Premium Perfumes",
+        "slug": "perfumes"
+      },
+      "sold": 0
+    },
+    {
+      "id": "eb15e62b-e210-4cae-8383-8ec76dcde170",
+      "name": "Kalimaa",
+      "slug": "kalimaa",
+      "description": "Kalimaa is an Extrait de Parfum from Rooman Perfumes & Attar, Gorakhpur, presented in a 50 ml bottle.\nVisit the store in Gorakhpur to experience it in person before you choose.",
+      "notes": [],
+      "images": [
+        "/media/products/kalimaa.webp"
+      ],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "price": 900,
+          "stock": 10
+        }
+      ],
+      "price": 900,
+      "compareAtPrice": null,
+      "stock": 10,
+      "featured": true,
+      "created_at": "2026-12-02T18:22:50.319Z",
+      "category": {
+        "name": "Premium Perfumes",
+        "slug": "perfumes"
+      },
+      "sold": 0
+    },
+    {
+      "id": "847127b8-2a9a-4cf8-b662-9a9c809c69d7",
+      "name": "Gucci Flora",
+      "slug": "gucci-flora",
+      "description": "Gucci Flora is an Extrait de Parfum from Rooman Perfumes & Attar, Gorakhpur, presented in a 50 ml bottle.\nVisit the store in Gorakhpur to experience it in person before you choose.",
+      "notes": [],
+      "images": [
+        "/media/products/gucci-flora.webp",
+        "/media/products/gucci-flora-pair.webp"
+      ],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "price": 650,
+          "stock": 10
+        }
+      ],
+      "price": 650,
+      "compareAtPrice": null,
+      "stock": 10,
+      "featured": true,
+      "created_at": "2026-12-02T18:22:50.308Z",
+      "category": {
+        "name": "Premium Perfumes",
+        "slug": "perfumes"
+      },
+      "sold": 0
+    },
+    {
+      "id": "45a74826-dfb0-4f82-a0cd-5167ec3c2ab6",
+      "name": "Oud & Roses",
+      "slug": "oud-roses",
+      "description": "Oud & Roses is an Extrait de Parfum from Rooman Perfumes & Attar, Gorakhpur, presented in a 50 ml bottle.\nVisit the store in Gorakhpur to experience it in person before you choose.",
+      "notes": [],
+      "images": [
+        "/media/products/oud-and-roses.webp",
+        "/media/products/oud-and-roses-trio.webp"
+      ],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "price": 700,
+          "stock": 10
+        }
+      ],
+      "price": 700,
+      "compareAtPrice": null,
+      "stock": 10,
+      "featured": true,
+      "created_at": "2026-12-02T18:22:50.268Z",
+      "category": {
+        "name": "Oud Collection",
+        "slug": "oud-collection"
+      },
+      "sold": 0
+    }
+  ],
+  "reviews": {
+    "bin-sheikh": [
+      {
+        "rating": 5,
+        "title": "Proper Arabic feel",
+        "body": "Smoky, sweet and very royal. Lasts all day on the skin.",
+        "createdAt": "2026-11-22T16:35:07.826Z",
+        "name": "Imran"
+      },
+      {
+        "rating": 5,
+        "title": "Excellent quality",
+        "body": "Bought it after testing in the Gorakhpur store. Even better than I expected.",
+        "createdAt": "2026-11-09T16:35:07.860Z",
+        "name": "Rahul"
+      },
+      {
+        "rating": 4,
+        "title": "Strong and classy",
+        "body": "Great for evenings and Eid. A little goes a long way.",
+        "createdAt": "2026-10-19T16:35:07.905Z",
+        "name": "Arjun"
+      }
+    ],
+    "blue-de-ty": [
+      {
+        "rating": 5,
+        "title": "Fresh and masculine",
+        "body": "Clean, fresh and confident. Perfect for daily wear and office.",
+        "createdAt": "2026-11-26T16:35:07.942Z",
+        "name": "Rahul"
+      },
+      {
+        "rating": 4,
+        "title": "Good for summers",
+        "body": "Very fresh, decent lasting. Value for money.",
+        "createdAt": "2026-11-04T16:35:07.975Z",
+        "name": "Mohd"
+      }
+    ],
+    "aristocrat": [
+      {
+        "rating": 5,
+        "title": "Truly aristocratic",
+        "body": "Elegant woody scent, feels expensive. Got asked about it twice in one day.",
+        "createdAt": "2026-11-19T16:35:08.009Z",
+        "name": "Arjun"
+      },
+      {
+        "rating": 4,
+        "title": "Classy gift",
+        "body": "Gifted it to my husband and he loves it.",
+        "createdAt": "2026-10-27T16:35:08.043Z",
+        "name": "Ayesha"
+      }
+    ],
+    "kalimaa": [
+      {
+        "rating": 5,
+        "title": "Beautiful attar-style scent",
+        "body": "Sweet, smooth and classy. Reminds me of the old-school attars, but in a spray.",
+        "createdAt": "2026-11-25T16:35:07.632Z",
+        "name": "Mohd"
+      },
+      {
+        "rating": 5,
+        "title": "Worth every rupee",
+        "body": "Lasts 8+ hours on my clothes. Will buy a second bottle.",
+        "createdAt": "2026-11-13T16:35:07.678Z",
+        "name": "Sana"
+      },
+      {
+        "rating": 4,
+        "title": "Lovely and soft",
+        "body": "Not too loud, perfect for office. Wish it came in a smaller size as well.",
+        "createdAt": "2026-10-25T16:35:07.712Z",
+        "name": "Neha"
+      }
+    ],
+    "gucci-flora": [
+      {
+        "rating": 5,
+        "title": "Fresh floral, so pretty",
+        "body": "Light, fresh and feminine. My go-to for college and outings.",
+        "createdAt": "2026-11-30T16:35:07.746Z",
+        "name": "Priya"
+      },
+      {
+        "rating": 4,
+        "title": "Nice everyday perfume",
+        "body": "Pleasant floral smell, good lasting for the price.",
+        "createdAt": "2026-11-07T16:35:07.794Z",
+        "name": "Neha"
+      }
+    ],
+    "oud-roses": [
+      {
+        "rating": 5,
+        "title": "Rich and long lasting",
+        "body": "The oud is deep but the rose keeps it soft. One spray lasted me the whole wedding function.",
+        "createdAt": "2026-11-28T16:35:07.495Z",
+        "name": "Ayesha"
+      },
+      {
+        "rating": 5,
+        "title": "My signature now",
+        "body": "Got so many compliments. Bottle looks premium too, perfect for gifting.",
+        "createdAt": "2026-11-16T16:35:07.529Z",
+        "name": "Imran"
+      },
+      {
+        "rating": 4,
+        "title": "Very good projection",
+        "body": "Strong opening, settles into a warm woody rose. Slightly heavy for daytime summer.",
+        "createdAt": "2026-11-01T16:35:07.563Z",
+        "name": "Arjun"
+      }
+    ]
+  }
+}

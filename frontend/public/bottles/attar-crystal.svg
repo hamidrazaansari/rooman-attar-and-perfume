@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="400" height="640"><defs>
+  <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#4a3512"/><stop offset=".16" stop-color="#9c7a34"/><stop offset=".38" stop-color="#ecd294"/>
+  <stop offset=".5" stop-color="#fff6d8"/><stop offset=".6" stop-color="#d9b462"/><stop offset=".84" stop-color="#7f6128"/><stop offset="1" stop-color="#3e2c0f"/></linearGradient>
+  <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1c06" stop-opacity=".45"/></linearGradient>
+  <radialGradient id="goldBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff8e0"/><stop offset=".25" stop-color="#f0d38d"/><stop offset=".6" stop-color="#b58d3c"/><stop offset="1" stop-color="#4d3711"/></radialGradient>
+  <linearGradient id="lacquer" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".3" stop-color="#2b2926"/><stop offset=".45" stop-color="#6a655d"/><stop offset=".55" stop-color="#26241f"/><stop offset="1" stop-color="#040404"/></linearGradient>
+  <linearGradient id="glass" x1="0" x2="1">
+    <stop offset="0" stop-color="#fffaf0" stop-opacity=".42"/><stop offset=".1" stop-color="#fffaf0" stop-opacity=".12"/>
+    <stop offset=".55" stop-color="#fffaf0" stop-opacity=".05"/><stop offset=".88" stop-color="#fffaf0" stop-opacity=".18"/><stop offset="1" stop-color="#fffaf0" stop-opacity=".4"/>
+  </linearGradient>
+  <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a9a"/><stop offset="0.3333333333333333" stop-color="#d8324d"/><stop offset="0.6666666666666666" stop-color="#8e0f29"/><stop offset="1" stop-color="#3f0410"/></linearGradient>
+  <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+  <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".75"/><stop offset=".8" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      
+  <clipPath id="body"><path d="M344.9 498.8 L306.1 566.1 L238.8 604.9 L161.2 604.9 L93.9 566.1 L55.1 498.8 L55.1 421.2 L93.9 353.9 L161.2 315.1 L238.8 315.1 L306.1 353.9 L344.9 421.2 Z"/></clipPath>
+  <g clip-path="url(#body)">
+    <rect x="0" y="370" width="400" height="640" fill="url(#liquid)"/>
+    <ellipse cx="200" cy="370" rx="190" ry="9" fill="#fff" opacity=".28"/>
+    <rect x="0" y="0" width="400" height="640" fill="url(#shade)"/>
+    <ellipse cx="200" cy="510" rx="120" ry="150" fill="url(#glow)"/>
+    <line x1="200" y1="460" x2="344.9" y2="498.8" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="306.1" y2="566.1" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="238.8" y2="604.9" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="161.2" y2="604.9" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="93.9" y2="566.1" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="55.1" y2="498.8" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="55.1" y2="421.2" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="93.9" y2="353.9" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="161.2" y2="315.1" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="238.8" y2="315.1" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="306.1" y2="353.9" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><line x1="200" y1="460" x2="344.9" y2="421.2" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/><polygon points="265.2,477.5 247.7,507.7 217.5,525.2 182.5,525.2 152.3,507.7 134.8,477.5 134.8,442.5 152.3,412.3 182.5,394.8 217.5,394.8 247.7,412.3 265.2,442.5" fill="#fff" opacity=".08" stroke="#fff" stroke-opacity=".25"/>
+    <rect x="78" y="390" width="12" height="150" rx="6" fill="url(#streak)" opacity="1"/><rect x="292" y="400" width="7" height="130" rx="3.5" fill="url(#streak)" opacity="0.6"/>
+  </g>
+  <path d="M344.9 498.8 L306.1 566.1 L238.8 604.9 L161.2 604.9 L93.9 566.1 L55.1 498.8 L55.1 421.2 L93.9 353.9 L161.2 315.1 L238.8 315.1 L306.1 353.9 L344.9 421.2 Z" fill="url(#glass)" stroke="#fff6e2" stroke-opacity=".7" stroke-width="2.5"/>
+      <rect x="180" y="290" width="40" height="28" fill="url(#glass)" stroke="#fff6e2" stroke-opacity=".6" stroke-width="2"/>
+      <rect x="166" y="272" width="68" height="24" rx="4" fill="url(#gold)"/><rect x="166" y="272" width="68" height="24" rx="4" fill="url(#goldV)"/>
+      <path d="M176 274 L188 150 L200 74 L212 150 L224 274 Z" fill="url(#gold)"/><path d="M176 274 L188 150 L200 74 L212 150 L224 274 Z" fill="url(#goldV)"/>
+      <rect x="172" y="206" width="56" height="12" rx="6" fill="url(#gold)"/><rect x="172" y="206" width="56" height="12" rx="6" fill="url(#goldV)"/>
+      <rect x="181" y="150" width="38" height="9" rx="4.5" fill="url(#gold)"/><rect x="181" y="150" width="38" height="9" rx="4.5" fill="url(#goldV)"/>
+      <circle cx="200" cy="58" r="18" fill="url(#goldBall)"/>
+      <path d="M194 90 L198 260" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></svg>
